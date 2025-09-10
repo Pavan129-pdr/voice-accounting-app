@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Voice Accounting Web App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0066cc" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f9f9;
+      padding: 20px;
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 40px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      font-size: 28px;
+    }
+
+    #startBtn {
+      background-color: #0066cc;
+      border: none;
+      color: white;
+      padding: 16px 30px;
+      font-size: 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: block;
+      margin: 0 auto 15px auto;
+      box-shadow: 0 5px 12px rgb(0 102 204 / 0.4);
+      transition: background-color 0.3s ease;
+    }
+
+    #startBtn:hover {
+      background-color: #004d99;
+    }
+
+    #status {
+      display: block;
+      text-align: center;
+      margin-top: 5px;
+      font-weight: 600;
+      color: #555;
+      height: 20px;
+      font-size: 18px;
+    }
+
+    #downloadPdfBtn {
+      background-color: #388e3c;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: block;
+      margin: 15px auto 25px auto;
+      font-size: 20px;
+      box-shadow: 0 5px 12px rgb(56 142 60 / 0.6);
+      transition: background-color 0.3s ease;
+    }
+
+    #downloadPdfBtn:hover {
+      background-color: #2e7d32;
+    }
+
+    #totalContainer {
+      margin-top: 10px;
+      font-size: 36px;
+      text-align: center;
+      font-weight: 700;
+      color: #388e3c;
+    }
+
+    table {
+      width: 100%;
+      margin-top: 15px;
+      border-collapse: collapse;
+      font-size: 18px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 15px;
+      border-bottom: 1px solid #ddd;
+      color: #444;
+      word-break: break-word;
+    }
+
+    th {
+      background-color: #0066cc;
+      color: white;
+      letter-spacing: 1px;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        margin: 10px;
+        padding: 15px;
+      }
+
+      #startBtn,
+      #downloadPdfBtn {
+        width: 100%;
+        padding: 16px;
+        font-size: 18px;
+      }
+
+      th,
+      td {
+        font-size: 16px;
+        padding: 10px;
+      }
+
+      #totalContainer {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>Voice Accounting (Telugu/English)</h1>
+
+    <button id="startBtn" onclick="startListening()">🎤 Speak Entry</button>
+    <span id="status"></span>
+
+    <button id="downloadPdfBtn">📄 Download PDF</button>
+
+    <div id="totalContainer">Today's Total: <span id="total">₹0</span></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Payer</th>
+          <th>Description</th>
+          <th>Amount</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody id="txnBody"></tbody>
+    </table>
+  </div>
+
+  <!-- html2pdf library CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script src="script.js"></script>
+
+  <script>
+    // Service Worker registration for PWA
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').then(reg => {
+          console.log('Service Worker Registered', reg);
+        }).catch(console.error);
+      });
+    }
+  </script>
+</body>
+
+</html>

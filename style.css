@@ -1,0 +1,12 @@
+body {
+  font-size: 18px;
+}
+th, td {
+  font-size: 18px;
+}
+#totalContainer {
+  font-size: 36px;
+}
+#startBtn, #downloadPdfBtn {
+  font-size: 20px;
+}
